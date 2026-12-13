@@ -1,0 +1,1279 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "datasetStatus": "verified",
+    "primarySource": "GeoNames",
+    "sourceDataFile": "IN.txt",
+    "sourceWebsite": "https://www.geonames.org/",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Geographical data from GeoNames (https://www.geonames.org), licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Selected records, display names and structure were curated for India Distance Game. GeoNames does not endorse this game.",
+    "coordinateReferenceSystem": "WGS84",
+    "coordinateConvention": "Use the coordinates attached to the selected GeoNames populated-place feature as the single canonical reference point for that named target. Allowed feature codes are PPL, PPLA and PPLA2 (all feature class P). This is a consistent source-feature point, not a legal municipal-boundary centroid or a survey-grade measurement of a city's geometric centre.",
+    "verificationScope": "Every selected CSV record was matched by GeoNames ID against the supplied GeoNames India extract; names, feature class/code, country, administrative codes, source mapping and numeric coordinate ranges were checked. The 100-city JSON was schema-checked and all unordered city pairs were audited. This verifies provenance and internal consistency, not independent ground-survey accuracy.",
+    "sourceAccuracyNotice": "GeoNames states that its data are provided as-is without warranty or representation of accuracy, timeliness or completeness. Coordinates are treated as the game's canonical gazetteer reference points, not as guaranteed survey-grade positions.",
+    "pairEligibilityPolicy": "Generate unordered pairs of distinct main cities. Exclude a pair only when its raw, unrounded Haversine distance is below 10 km. The current V1.0 design has no Easy/Medium/Hard/Expert quotas; five distinct eligible pairs are sampled from the full eligible pool.",
+    "verificationDate": "2026-11-12",
+    "sourceSnapshot": {
+      "csvFile": "chosen_cities_confirmed.csv",
+      "csvSha256": "6f80646a437e127f04bc6767f6a33544b8c7da1c1503b6fffc445435dfe586f2",
+      "geonamesFile": "IN.txt",
+      "geonamesSha256": "79051f050aa0fa38f79896fdc926dffb4b5291d91003bd81a2c0409861c96a0a",
+      "admin1MappingFile": "admin1CodesASCII-IN.txt",
+      "admin1MappingSha256": "74fe1b4a37c955bf5ba8f3b2ba67a475ae8ad76e6cf2823923d04499a661f7ef",
+      "geonamesLineCount": 660064
+    },
+    "sourceRecordChecks": {
+      "selectedRows": 112,
+      "matchedExactlyOnce": 112,
+      "missingIds": 0,
+      "duplicateMatches": 0,
+      "recordProblems": 0
+    },
+    "pairAudit": {
+      "earthRadiusKm": 6371.0088,
+      "cutoffKm": 10,
+      "cutoffAppliedTo": "raw unrounded Haversine distance; exclude only when distance < 10 km",
+      "cityCount": 100,
+      "rawUnorderedPairCount": 4950,
+      "excludedPairsBelow10Km": 0,
+      "eligiblePairCount": 4950,
+      "uniqueEligiblePairCount": 4950,
+      "minimumEligiblePair": {
+        "pairKey": "1260607-1264588",
+        "cityAId": 1260607,
+        "cityA": "Panaji",
+        "cityAStateOrUT": "Goa",
+        "cityBId": 1264588,
+        "cityB": "Margao",
+        "cityBStateOrUT": "Goa",
+        "rawDistanceKm": 28.311350236470044,
+        "canonicalDistanceKm": 28.3
+      },
+      "maximumEligiblePair": {
+        "pairKey": "1255634-1259385",
+        "cityAId": 1255634,
+        "cityA": "Srinagar",
+        "cityAStateOrUT": "Jammu & Kashmir",
+        "cityBId": 1259385,
+        "cityB": "Sri Vijaya Puram",
+        "cityBStateOrUT": "Andaman & Nicobar Islands",
+        "rawDistanceKm": 3085.8085283560163,
+        "canonicalDistanceKm": 3085.8
+      },
+      "fiveUniquePairsAvailable": true,
+      "difficultyTierQuotasApplied": false
+    }
+  },
+  "cities": [
+    {
+      "id": 1252948,
+      "name": "Warangal",
+      "stateOrUT": "Telangana",
+      "region": "South",
+      "lat": 18,
+      "lon": 79.58333,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1252948/"
+      }
+    },
+    {
+      "id": 1253102,
+      "name": "Visakhapatnam",
+      "stateOrUT": "Andhra Pradesh",
+      "region": "South",
+      "lat": 17.68009,
+      "lon": 83.20161,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1253102/"
+      }
+    },
+    {
+      "id": 1253184,
+      "name": "Vijayawada",
+      "stateOrUT": "Andhra Pradesh",
+      "region": "South",
+      "lat": 16.50745,
+      "lon": 80.6466,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1253184/"
+      }
+    },
+    {
+      "id": 1253405,
+      "name": "Varanasi",
+      "stateOrUT": "Uttar Pradesh",
+      "region": "North",
+      "lat": 25.31668,
+      "lon": 83.01041,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1253405/"
+      }
+    },
+    {
+      "id": 1253573,
+      "name": "Vadodara",
+      "stateOrUT": "Gujarat",
+      "region": "West",
+      "lat": 22.29941,
+      "lon": 73.20812,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1253573/"
+      }
+    },
+    {
+      "id": 1253914,
+      "name": "Ujjain",
+      "stateOrUT": "Madhya Pradesh",
+      "region": "Central",
+      "lat": 23.18239,
+      "lon": 75.77643,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1253914/"
+      }
+    },
+    {
+      "id": 1253986,
+      "name": "Udaipur",
+      "stateOrUT": "Rajasthan",
+      "region": "North",
+      "lat": 24.58584,
+      "lon": 73.71346,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1253986/"
+      }
+    },
+    {
+      "id": 1254046,
+      "name": "Tura",
+      "stateOrUT": "Meghalaya",
+      "region": "Northeast",
+      "lat": 25.51421,
+      "lon": 90.20239,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1254046/"
+      }
+    },
+    {
+      "id": 1254163,
+      "name": "Thiruvananthapuram",
+      "formerName": "Trivandrum",
+      "stateOrUT": "Kerala",
+      "region": "South",
+      "lat": 8.4855,
+      "lon": 76.94924,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1254163/"
+      }
+    },
+    {
+      "id": 1254360,
+      "name": "Tirupati",
+      "stateOrUT": "Andhra Pradesh",
+      "region": "South",
+      "lat": 13.63551,
+      "lon": 79.41989,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1254360/"
+      }
+    },
+    {
+      "id": 1254361,
+      "name": "Tirunelveli",
+      "stateOrUT": "Tamil Nadu",
+      "region": "South",
+      "lat": 8.72742,
+      "lon": 77.6838,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1254361/"
+      }
+    },
+    {
+      "id": 1254388,
+      "name": "Tiruchirappalli",
+      "stateOrUT": "Tamil Nadu",
+      "region": "South",
+      "lat": 10.8155,
+      "lon": 78.69651,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1254388/"
+      }
+    },
+    {
+      "id": 1254710,
+      "name": "Tezpur",
+      "stateOrUT": "Assam",
+      "region": "Northeast",
+      "lat": 26.63333,
+      "lon": 92.8,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1254710/"
+      }
+    },
+    {
+      "id": 1255364,
+      "name": "Surat",
+      "stateOrUT": "Gujarat",
+      "region": "West",
+      "lat": 21.19594,
+      "lon": 72.83023,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1255364/"
+      }
+    },
+    {
+      "id": 1255634,
+      "name": "Srinagar",
+      "stateOrUT": "Jammu & Kashmir",
+      "region": "North",
+      "lat": 34.08565,
+      "lon": 74.80555,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1255634/"
+      }
+    },
+    {
+      "id": 1256237,
+      "name": "Shimla",
+      "stateOrUT": "Himachal Pradesh",
+      "region": "North",
+      "lat": 31.10442,
+      "lon": 77.16662,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1256237/"
+      }
+    },
+    {
+      "id": 1256287,
+      "name": "Silchar",
+      "stateOrUT": "Assam",
+      "region": "Northeast",
+      "lat": 24.82733,
+      "lon": 92.79787,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1256287/"
+      }
+    },
+    {
+      "id": 1256436,
+      "name": "Solapur",
+      "stateOrUT": "Maharashtra",
+      "region": "West",
+      "lat": 17.67152,
+      "lon": 75.91044,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1256436/"
+      }
+    },
+    {
+      "id": 1256523,
+      "name": "Shillong",
+      "stateOrUT": "Meghalaya",
+      "region": "Northeast",
+      "lat": 25.56892,
+      "lon": 91.88313,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1256523/"
+      }
+    },
+    {
+      "id": 1256525,
+      "name": "Siliguri",
+      "stateOrUT": "West Bengal",
+      "region": "East",
+      "lat": 26.71004,
+      "lon": 88.42851,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1256525/"
+      }
+    },
+    {
+      "id": 1258315,
+      "name": "Rourkela",
+      "stateOrUT": "Odisha",
+      "region": "East",
+      "lat": 22.22496,
+      "lon": 84.86414,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1258315/"
+      }
+    },
+    {
+      "id": 1258526,
+      "name": "Ranchi",
+      "stateOrUT": "Jharkhand",
+      "region": "East",
+      "lat": 23.34316,
+      "lon": 85.3094,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1258526/"
+      }
+    },
+    {
+      "id": 1258847,
+      "name": "Rajkot",
+      "stateOrUT": "Gujarat",
+      "region": "West",
+      "lat": 22.29161,
+      "lon": 70.79322,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1258847/"
+      }
+    },
+    {
+      "id": 1258980,
+      "name": "Raipur",
+      "stateOrUT": "Chhattisgarh",
+      "region": "Central",
+      "lat": 21.23333,
+      "lon": 81.63333,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1258980/"
+      }
+    },
+    {
+      "id": 1259229,
+      "name": "Pune",
+      "stateOrUT": "Maharashtra",
+      "region": "West",
+      "lat": 18.51957,
+      "lon": 73.85535,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1259229/"
+      }
+    },
+    {
+      "id": 1259385,
+      "name": "Sri Vijaya Puram",
+      "formerName": "Port Blair",
+      "stateOrUT": "Andaman & Nicobar Islands",
+      "region": "East",
+      "lat": 11.66613,
+      "lon": 92.74635,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1259385/"
+      }
+    },
+    {
+      "id": 1259425,
+      "name": "Puducherry",
+      "stateOrUT": "Puducherry",
+      "region": "South",
+      "lat": 11.93381,
+      "lon": 79.82979,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1259425/"
+      }
+    },
+    {
+      "id": 1260086,
+      "name": "Patna",
+      "stateOrUT": "Bihar",
+      "region": "East",
+      "lat": 25.59408,
+      "lon": 85.13563,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1260086/"
+      }
+    },
+    {
+      "id": 1260607,
+      "name": "Panaji",
+      "stateOrUT": "Goa",
+      "region": "West",
+      "lat": 15.49574,
+      "lon": 73.82624,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1260607/"
+      }
+    },
+    {
+      "id": 1261258,
+      "name": "Nizamabad",
+      "stateOrUT": "Telangana",
+      "region": "South",
+      "lat": 18.67154,
+      "lon": 78.0988,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1261258/"
+      }
+    },
+    {
+      "id": 1261731,
+      "name": "Nashik",
+      "stateOrUT": "Maharashtra",
+      "region": "West",
+      "lat": 19.99727,
+      "lon": 73.79096,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1261731/"
+      }
+    },
+    {
+      "id": 1262180,
+      "name": "Nagpur",
+      "stateOrUT": "Maharashtra",
+      "region": "West",
+      "lat": 21.14631,
+      "lon": 79.08491,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1262180/"
+      }
+    },
+    {
+      "id": 1262321,
+      "name": "Mysuru",
+      "formerName": "Mysore",
+      "stateOrUT": "Karnataka",
+      "region": "South",
+      "lat": 12.29791,
+      "lon": 76.63925,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1262321/"
+      }
+    },
+    {
+      "id": 1263780,
+      "name": "Mangaluru",
+      "formerName": "Mangalore",
+      "stateOrUT": "Karnataka",
+      "region": "South",
+      "lat": 12.91723,
+      "lon": 74.85603,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1263780/"
+      }
+    },
+    {
+      "id": 1264521,
+      "name": "Madurai",
+      "stateOrUT": "Tamil Nadu",
+      "region": "South",
+      "lat": 9.919,
+      "lon": 78.11953,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1264521/"
+      }
+    },
+    {
+      "id": 1264527,
+      "name": "Chennai",
+      "stateOrUT": "Tamil Nadu",
+      "region": "South",
+      "lat": 13.08784,
+      "lon": 80.27847,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1264527/"
+      }
+    },
+    {
+      "id": 1264588,
+      "name": "Margao",
+      "stateOrUT": "Goa",
+      "region": "West",
+      "lat": 15.27501,
+      "lon": 73.95786,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1264588/"
+      }
+    },
+    {
+      "id": 1264728,
+      "name": "Ludhiana",
+      "stateOrUT": "Punjab",
+      "region": "North",
+      "lat": 30.91204,
+      "lon": 75.85379,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1264728/"
+      }
+    },
+    {
+      "id": 1264733,
+      "name": "Lucknow",
+      "stateOrUT": "Uttar Pradesh",
+      "region": "North",
+      "lat": 26.83928,
+      "lon": 80.92313,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1264733/"
+      }
+    },
+    {
+      "id": 1264976,
+      "name": "Leh",
+      "stateOrUT": "Ladakh",
+      "region": "North",
+      "lat": 34.16504,
+      "lon": 77.58402,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1264976/"
+      }
+    },
+    {
+      "id": 1265491,
+      "name": "Kurnool",
+      "stateOrUT": "Andhra Pradesh",
+      "region": "South",
+      "lat": 15.82887,
+      "lon": 78.03602,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1265491/"
+      }
+    },
+    {
+      "id": 1265873,
+      "name": "Kozhikode",
+      "formerName": "Calicut",
+      "stateOrUT": "Kerala",
+      "region": "South",
+      "lat": 11.24802,
+      "lon": 75.7804,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1265873/"
+      }
+    },
+    {
+      "id": 1266049,
+      "name": "Kota",
+      "stateOrUT": "Rajasthan",
+      "region": "North",
+      "lat": 25.18254,
+      "lon": 75.83907,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1266049/"
+      }
+    },
+    {
+      "id": 1266122,
+      "name": "Korba",
+      "stateOrUT": "Chhattisgarh",
+      "region": "Central",
+      "lat": 22.3458,
+      "lon": 82.69633,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1266122/"
+      }
+    },
+    {
+      "id": 1266285,
+      "name": "Kolhapur",
+      "stateOrUT": "Maharashtra",
+      "region": "West",
+      "lat": 16.69563,
+      "lon": 74.23167,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1266285/"
+      }
+    },
+    {
+      "id": 1267390,
+      "name": "Kavaratti",
+      "stateOrUT": "Lakshadweep",
+      "region": "South",
+      "lat": 10.56688,
+      "lon": 72.64203,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1267390/"
+      }
+    },
+    {
+      "id": 1267708,
+      "name": "Karnal",
+      "stateOrUT": "Haryana",
+      "region": "North",
+      "lat": 29.69197,
+      "lon": 76.98448,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1267708/"
+      }
+    },
+    {
+      "id": 1267887,
+      "name": "Karaikal",
+      "stateOrUT": "Puducherry",
+      "region": "South",
+      "lat": 10.91667,
+      "lon": 79.83333,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1267887/"
+      }
+    },
+    {
+      "id": 1267995,
+      "name": "Kanpur",
+      "stateOrUT": "Uttar Pradesh",
+      "region": "North",
+      "lat": 26.46523,
+      "lon": 80.34975,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1267995/"
+      }
+    },
+    {
+      "id": 1268782,
+      "name": "Jalandhar",
+      "stateOrUT": "Punjab",
+      "region": "North",
+      "lat": 31.32556,
+      "lon": 75.57917,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1268782/"
+      }
+    },
+    {
+      "id": 1268820,
+      "name": "Jorhat",
+      "stateOrUT": "Assam",
+      "region": "Northeast",
+      "lat": 26.75751,
+      "lon": 94.20306,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1268820/"
+      }
+    },
+    {
+      "id": 1268865,
+      "name": "Jodhpur",
+      "stateOrUT": "Rajasthan",
+      "region": "North",
+      "lat": 26.26841,
+      "lon": 73.00594,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1268865/"
+      }
+    },
+    {
+      "id": 1269300,
+      "name": "Jamshedpur",
+      "stateOrUT": "Jharkhand",
+      "region": "East",
+      "lat": 22.80278,
+      "lon": 86.18545,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269300/"
+      }
+    },
+    {
+      "id": 1269317,
+      "name": "Jamnagar",
+      "stateOrUT": "Gujarat",
+      "region": "West",
+      "lat": 22.47292,
+      "lon": 70.06673,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269317/"
+      }
+    },
+    {
+      "id": 1269321,
+      "name": "Jammu",
+      "stateOrUT": "Jammu & Kashmir",
+      "region": "North",
+      "lat": 32.73528,
+      "lon": 74.86167,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269321/"
+      }
+    },
+    {
+      "id": 1269515,
+      "name": "Jaipur",
+      "stateOrUT": "Rajasthan",
+      "region": "North",
+      "lat": 26.91962,
+      "lon": 75.78781,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269515/"
+      }
+    },
+    {
+      "id": 1269578,
+      "name": "Jagdalpur",
+      "stateOrUT": "Chhattisgarh",
+      "region": "Central",
+      "lat": 19.08136,
+      "lon": 82.02131,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269578/"
+      }
+    },
+    {
+      "id": 1269633,
+      "name": "Jabalpur",
+      "stateOrUT": "Madhya Pradesh",
+      "region": "Central",
+      "lat": 23.16697,
+      "lon": 79.95006,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269633/"
+      }
+    },
+    {
+      "id": 1269655,
+      "name": "Itanagar",
+      "stateOrUT": "Arunachal Pradesh",
+      "region": "Northeast",
+      "lat": 27.08694,
+      "lon": 93.60987,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269655/"
+      }
+    },
+    {
+      "id": 1269723,
+      "name": "Malda",
+      "stateOrUT": "West Bengal",
+      "region": "East",
+      "lat": 25.00447,
+      "lon": 88.14573,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269723/"
+      }
+    },
+    {
+      "id": 1269743,
+      "name": "Indore",
+      "stateOrUT": "Madhya Pradesh",
+      "region": "Central",
+      "lat": 22.71792,
+      "lon": 75.8333,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269743/"
+      }
+    },
+    {
+      "id": 1269771,
+      "name": "Imphal",
+      "stateOrUT": "Manipur",
+      "region": "Northeast",
+      "lat": 24.80805,
+      "lon": 93.9442,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269771/"
+      }
+    },
+    {
+      "id": 1269843,
+      "name": "Hyderabad",
+      "stateOrUT": "Telangana",
+      "region": "South",
+      "lat": 17.38405,
+      "lon": 78.45636,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1269843/"
+      }
+    },
+    {
+      "id": 1270022,
+      "name": "Hisar",
+      "stateOrUT": "Haryana",
+      "region": "North",
+      "lat": 29.15394,
+      "lon": 75.72294,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1270022/"
+      }
+    },
+    {
+      "id": 1270351,
+      "name": "Haridwar",
+      "stateOrUT": "Uttarakhand",
+      "region": "North",
+      "lat": 29.94791,
+      "lon": 78.16025,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1270351/"
+      }
+    },
+    {
+      "id": 1270583,
+      "name": "Gwalior",
+      "stateOrUT": "Madhya Pradesh",
+      "region": "Central",
+      "lat": 26.22983,
+      "lon": 78.17337,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1270583/"
+      }
+    },
+    {
+      "id": 1270927,
+      "name": "Gorakhpur",
+      "stateOrUT": "Uttar Pradesh",
+      "region": "North",
+      "lat": 26.76628,
+      "lon": 83.36889,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1270927/"
+      }
+    },
+    {
+      "id": 1271439,
+      "name": "Gaya",
+      "stateOrUT": "Bihar",
+      "region": "East",
+      "lat": 24.79686,
+      "lon": 85.00385,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1271439/"
+      }
+    },
+    {
+      "id": 1271476,
+      "name": "Guwahati",
+      "stateOrUT": "Assam",
+      "region": "Northeast",
+      "lat": 26.1844,
+      "lon": 91.7458,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1271476/"
+      }
+    },
+    {
+      "id": 1271631,
+      "name": "Gangtok",
+      "stateOrUT": "Sikkim",
+      "region": "Northeast",
+      "lat": 27.32574,
+      "lon": 88.61216,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1271631/"
+      }
+    },
+    {
+      "id": 1272175,
+      "name": "Durgapur",
+      "stateOrUT": "West Bengal",
+      "region": "East",
+      "lat": 23.51583,
+      "lon": 87.30801,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1272175/"
+      }
+    },
+    {
+      "id": 1272502,
+      "name": "Diu",
+      "stateOrUT": "Dadra & Nagar Haveli and Daman & Diu",
+      "region": "West",
+      "lat": 20.71405,
+      "lon": 70.98224,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1272502/"
+      }
+    },
+    {
+      "id": 1272552,
+      "name": "Dimapur",
+      "stateOrUT": "Nagaland",
+      "region": "Northeast",
+      "lat": 25.91174,
+      "lon": 93.7217,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1272552/"
+      }
+    },
+    {
+      "id": 1272648,
+      "name": "Dibrugarh",
+      "stateOrUT": "Assam",
+      "region": "Northeast",
+      "lat": 27.47989,
+      "lon": 94.90837,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1272648/"
+      }
+    },
+    {
+      "id": 1272832,
+      "name": "Dharamshala",
+      "stateOrUT": "Himachal Pradesh",
+      "region": "North",
+      "lat": 32.22006,
+      "lon": 76.32013,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1272832/"
+      }
+    },
+    {
+      "id": 1272979,
+      "name": "Dhanbad",
+      "stateOrUT": "Jharkhand",
+      "region": "East",
+      "lat": 23.79759,
+      "lon": 86.42992,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1272979/"
+      }
+    },
+    {
+      "id": 1273294,
+      "name": "Delhi",
+      "stateOrUT": "Delhi",
+      "region": "North",
+      "lat": 28.65195,
+      "lon": 77.23149,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1273294/"
+      }
+    },
+    {
+      "id": 1273313,
+      "name": "Dehradun",
+      "stateOrUT": "Uttarakhand",
+      "region": "North",
+      "lat": 30.32443,
+      "lon": 78.03392,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1273313/"
+      }
+    },
+    {
+      "id": 1273618,
+      "name": "Daman",
+      "stateOrUT": "Dadra & Nagar Haveli and Daman & Diu",
+      "region": "West",
+      "lat": 20.41431,
+      "lon": 72.83236,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1273618/"
+      }
+    },
+    {
+      "id": 1273865,
+      "name": "Coimbatore",
+      "stateOrUT": "Tamil Nadu",
+      "region": "South",
+      "lat": 11.00555,
+      "lon": 76.96612,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1273865/"
+      }
+    },
+    {
+      "id": 1273874,
+      "name": "Kochi",
+      "stateOrUT": "Kerala",
+      "region": "South",
+      "lat": 9.93988,
+      "lon": 76.26022,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1273874/"
+      }
+    },
+    {
+      "id": 1274746,
+      "name": "Chandigarh",
+      "stateOrUT": "Chandigarh",
+      "region": "North",
+      "lat": 30.73629,
+      "lon": 76.7884,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1274746/"
+      }
+    },
+    {
+      "id": 1275004,
+      "name": "Kolkata",
+      "stateOrUT": "West Bengal",
+      "region": "East",
+      "lat": 22.56263,
+      "lon": 88.36304,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1275004/"
+      }
+    },
+    {
+      "id": 1275198,
+      "name": "Berhampur",
+      "stateOrUT": "Odisha",
+      "region": "East",
+      "lat": 19.31151,
+      "lon": 84.7929,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1275198/"
+      }
+    },
+    {
+      "id": 1275339,
+      "name": "Mumbai",
+      "stateOrUT": "Maharashtra",
+      "region": "West",
+      "lat": 19.07283,
+      "lon": 72.88261,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1275339/"
+      }
+    },
+    {
+      "id": 1275637,
+      "name": "Bilaspur",
+      "stateOrUT": "Chhattisgarh",
+      "region": "Central",
+      "lat": 22.08005,
+      "lon": 82.15543,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1275637/"
+      }
+    },
+    {
+      "id": 1275812,
+      "name": "Bhuj",
+      "stateOrUT": "Gujarat",
+      "region": "West",
+      "lat": 23.25397,
+      "lon": 69.66928,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1275812/"
+      }
+    },
+    {
+      "id": 1275817,
+      "name": "Bhubaneswar",
+      "stateOrUT": "Odisha",
+      "region": "East",
+      "lat": 20.27241,
+      "lon": 85.83385,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1275817/"
+      }
+    },
+    {
+      "id": 1275841,
+      "name": "Bhopal",
+      "stateOrUT": "Madhya Pradesh",
+      "region": "Central",
+      "lat": 23.25469,
+      "lon": 77.40289,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1275841/"
+      }
+    },
+    {
+      "id": 1276300,
+      "name": "Bhagalpur",
+      "stateOrUT": "Bihar",
+      "region": "East",
+      "lat": 25.24446,
+      "lon": 86.97183,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1276300/"
+      }
+    },
+    {
+      "id": 1277333,
+      "name": "Bengaluru",
+      "formerName": "Bangalore",
+      "stateOrUT": "Karnataka",
+      "region": "South",
+      "lat": 12.97194,
+      "lon": 77.59369,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1277333/"
+      }
+    },
+    {
+      "id": 1278149,
+      "name": "Chhatrapati Sambhajinagar",
+      "formerName": "Aurangabad",
+      "stateOrUT": "Maharashtra",
+      "region": "West",
+      "lat": 19.87757,
+      "lon": 75.34226,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1278149/"
+      }
+    },
+    {
+      "id": 1278710,
+      "name": "Amritsar",
+      "stateOrUT": "Punjab",
+      "region": "North",
+      "lat": 31.62234,
+      "lon": 74.87534,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1278710/"
+      }
+    },
+    {
+      "id": 1278718,
+      "name": "Amravati",
+      "stateOrUT": "Maharashtra",
+      "region": "West",
+      "lat": 20.93333,
+      "lon": 77.75,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1278718/"
+      }
+    },
+    {
+      "id": 1278994,
+      "name": "Prayagraj",
+      "formerName": "Allahabad",
+      "stateOrUT": "Uttar Pradesh",
+      "region": "North",
+      "lat": 25.44478,
+      "lon": 81.84322,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1278994/"
+      }
+    },
+    {
+      "id": 1279186,
+      "name": "Aizawl",
+      "stateOrUT": "Mizoram",
+      "region": "Northeast",
+      "lat": 23.72894,
+      "lon": 92.71791,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1279186/"
+      }
+    },
+    {
+      "id": 1279233,
+      "name": "Ahmedabad",
+      "stateOrUT": "Gujarat",
+      "region": "West",
+      "lat": 23.02579,
+      "lon": 72.58727,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1279233/"
+      }
+    },
+    {
+      "id": 1279259,
+      "name": "Agra",
+      "stateOrUT": "Uttar Pradesh",
+      "region": "North",
+      "lat": 27.18333,
+      "lon": 78.01667,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1279259/"
+      }
+    },
+    {
+      "id": 1279290,
+      "name": "Agartala",
+      "stateOrUT": "Tripura",
+      "region": "Northeast",
+      "lat": 23.83605,
+      "lon": 91.27939,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/1279290/"
+      }
+    },
+    {
+      "id": 8740015,
+      "name": "Hubballi-Dharwad",
+      "formerName": "Hubli-Dharwad",
+      "stateOrUT": "Karnataka",
+      "region": "South",
+      "lat": 15.45,
+      "lon": 75,
+      "source": {
+        "provider": "GeoNames",
+        "recordUrl": "https://www.geonames.org/8740015/"
+      }
+    }
+  ]
+}

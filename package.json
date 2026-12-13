@@ -1,0 +1,21 @@
+{
+  "name": "doori",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DOORI: guess the straight-line distance between two Indian cities. A pass-and-play game for two to four players.",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "check": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "vite": "^8.3.8"
+  }
+}

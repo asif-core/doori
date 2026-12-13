@@ -1,0 +1,33 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Local environments
+.env
+.env.*
+
+# Large GeoNames source dump: keep locally, do not commit.
+data/source/geonames/IN.txt
+Data/source/geonames/IN.txt
+
+# Generated test and browser-check outputs
+screenshots/
+coverage/
+playwright-report/
+test-results/
+
+# Local noise
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+
+# Local browser checks and editor backups
+__pycache__/
+*.pyc
+.venv/
+*.swp
+*~
