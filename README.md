@@ -1,57 +1,75 @@
 # DOORI
 
-How far is Pune from Rajkot as the crow flies? In DOORI, two to four players share one device and take turns estimating the distance between Indian cities.
+How far is Delhi from Mumbai? Or Pune from Rajkot? Could you guess without looking it up?
 
-![DOORI home screen with the city constellation and Start game button](docs/images/home.png)
+DOORI is a small geography game where you and your friends take turns guessing the distance between two Indian cities. The game uses straight-line distances, not road distances.
 
-[Gameplay](docs/images/gameplay.png) · [Map reveal](docs/images/reveal.png) · [Final standings](docs/images/final.png) · [Mobile view](docs/images/mobile.png)
+![DOORI home screen](docs/images/home.png)
 
 ## How to play
 
-1. Enter distinct names and pass the device to the first player.
-2. Each player has 20 seconds to guess the same distance in whole kilometres. Type a number or use the slider. At zero, the game submits a valid entry. A blank or invalid answer scores zero and receives the maximum tie-break penalty.
-3. After everyone answers, the map zooms to the cities. Check the distance, individual errors and standings.
-4. Play five rounds. The highest total wins. Lower cumulative percentage error breaks a tie. Players still tied share their rank.
+- Get 2–4 players together on the same device.
+- Everyone gets 20 seconds to guess the distance between the same two cities.
+- Once everyone has guessed, the map reveals the actual distance and shows how close each player was.
+- Play five rounds. The player with the most points wins. If scores are tied, the lower total percentage error wins; players still tied share their rank.
 
-Each match draws five distinct pairs from 100 cities. You can replay with the same group, review completed matches, delete history and choose a system, light or dark theme. The game runs locally in your browser. There are no accounts or online opponents.
+There are 100 cities in the game, so you can play again with different city pairs. Completed matches are saved in your browser, and you can switch between light, dark and system themes.
 
-## How it works
+## Screenshots
 
-DOORI uses vanilla JavaScript, HTML, CSS and SVG. Vite serves and bundles the game.
+![Gameplay](docs/images/gameplay.png)
 
-- **Rules** in `src/core/` use a partial Fisher–Yates shuffle and a Haversine calculation. The game rounds each distance once so scoring and the reveal agree. Exact guesses earn 100 points. Other guesses earn 100 minus the percentage error, rounded and limited to 0–99.
-- **Data** in `src/data/` is validated at startup. If the outline fails, the game can still reveal the distance in text.
-- **Flow** in `src/app/` uses a single controller and a fixed deadline. A slow timer callback cannot extend a turn. The clock and randomness can be replaced in tests.
-- **Screens** in `src/ui/` render controller state and send commands. A prompt can open without clearing a typed guess.
-- **Storage** in `src/storage/` keeps the theme and finished matches in localStorage. Anyone using the same browser profile can see those names and scores. A reload loses an unfinished game. Blocked or full storage leaves the results visible.
+![Distance reveal](docs/images/reveal.png)
 
-## Run locally
+[Final results](docs/images/final.png) · [Mobile view](docs/images/mobile.png)
 
-Use Node.js 24 LTS (24.15.0 or newer in the 24.x line) and npm. With nvm, run `nvm install` and `nvm use` in the repository root.
+## Run it locally
+
+You'll need Git, npm and Node.js 24 LTS (24.15.0 or newer in the 24.x series).
 
 ```sh
+git clone https://github.com/asif-core/doori.git
+cd doori
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Keep the lockfile when reinstalling.
+Open the URL printed in your terminal.
 
-## Verify a change
+Other commands:
 
-```sh
-npm test          # Node test runner, including jsdom integration tests
-npm run build     # production files in dist/
-npm run preview   # serve the build locally
-npm run check     # tests followed by a production build
-```
+| Command | What it does |
+| --- | --- |
+| `npm test` | Run the tests |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview the production build |
+| `npm run check` | Run tests and build |
 
-[Chromium checks](tools/browser-checks/README.md) exercise the interface, including storage failures, keyboard focus, reduced motion and axe-core. [Release checks](docs/release-checklist.md) cover the remaining publication decisions and hosting steps.
+## A bit about the code
 
-## Sources and credits
+The game is built with plain JavaScript, HTML, CSS and SVG, with Vite for development and builds. It doesn't need a backend.
 
-- [GeoNames](https://www.geonames.org/) provides the city data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The selection, names and record structure were adapted for DOORI. GeoNames does not endorse the game.
-- [Natural Earth](https://www.naturalearthdata.com/about/) provides public-domain map data. The simplified India outline still needs [reference-map review](docs/map-provenance.md).
-- [Eczar](public/licenses/Eczar-OFL.txt) and [Manrope](public/licenses/Manrope-OFL.txt) are self-hosted under the SIL Open Font License 1.1.
-- The owner supplied the AI-generated Taj Mahal artwork. Its generation tool and redistribution terms remain unconfirmed. Icons, the favicon and decorative patterns use inline SVG. No external icon library is bundled.
+- The Haversine formula calculates the distance between cities using their coordinates.
+- A partial Fisher–Yates shuffle selects five distinct city pairs per match.
+- The game rules are kept separate from the interface, so things like scoring and match progression can be tested without opening a browser.
+- Turns use a fixed deadline rather than a simple countdown, so a delayed timer callback doesn't give a player extra time.
+- Match history and theme preferences are stored using localStorage.
 
-No source-code licence has been selected. The asset terms above apply separately. See the [authorship record](docs/authorship.md).
+The code is split into `src/core` for game rules, `src/app` for game flow and timing, `src/ui` for the interface, `src/data` for city and map data, and `src/storage` for saved data.
+
+Tests live in `tests/`. There are also [browser checks](tools/browser-checks/README.md) for the interface.
+
+## Limitations
+
+This is a local pass-and-play game, not online multiplayer. Refreshing the page during a match resets it. Completed matches are saved only in the current browser profile and are visible to anyone using that profile. History may not be saved if browser storage is unavailable.
+
+## Credits
+
+- City data: [GeoNames](https://www.geonames.org/), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Map data: [Natural Earth](https://www.naturalearthdata.com/about/), public domain. The simplified India outline is pending [reference-map verification](docs/map-provenance.md).
+- Fonts: [Eczar](public/licenses/Eczar-OFL.txt) and [Manrope](public/licenses/Manrope-OFL.txt), both under SIL OFL 1.1.
+- Taj Mahal background: AI-generated artwork; generation tool and redistribution terms are pending confirmation.
+
+DOORI was developed with AI assistance. See the [authorship notes](docs/authorship.md) for details.
+
+No source-code licence has been selected yet. Third-party assets retain their respective terms. See the [release checklist](docs/release-checklist.md) for outstanding publication checks.
