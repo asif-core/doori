@@ -84,12 +84,12 @@ export function mountApp({ root, controller }) {
                 el("div", { class: "theme-control", attrs: { role: "group", "aria-label": "Colour theme" } }, ...themeButtons))));
 
     const slot = el("div", { class: "screen-slot" });
-    const footer = el("footer", { class: "site-footer glass", attrs: { hidden: true } });
+    const footerCard = el("div", { class: "site-footer glass" });
 
     const footerHistory = el("button", { class: "footer-link", text: "Match history", attrs: { type: "button" } });
     const footerCredits = el("button", { class: "footer-link", text: "Credits", attrs: { type: "button" } });
 
-    footer.append(
+    footerCard.append(
         el("span", { class: "footer-brand", text: "Doori" }),
         el("nav", { class: "footer-nav", attrs: { "aria-label": "More" } }, footerHistory, footerCredits),
         el("span", { class: "site-credit" }, "Geographical data from ",
@@ -97,6 +97,22 @@ export function mountApp({ root, controller }) {
             ", licensed under ",
             el("a", { text: "CC BY 4.0", attrs: { href: "https://creativecommons.org/licenses/by/4.0/", target: "_blank", rel: "noopener noreferrer" } }),
             ". Selected records, display names and structure were curated for India Distance Game. GeoNames does not endorse this game."));
+
+    const signatureLink = (text) => el("a", {
+        text,
+        attrs: { href: "https://github.com/asif-core", target: "_blank", rel: "noopener noreferrer" }
+    });
+    const signatureCredits = el("button", { class: "home-signature-button", text: "Credits", attrs: { type: "button" } });
+    const homeSignature = el("div", { class: "home-signature", attrs: { hidden: true } },
+        el("p", { class: "home-signature-line" }, "A project by ", signatureLink("Asif")),
+        el("p", { class: "home-signature-meta" },
+            signatureLink("GitHub"),
+            el("span", { text: " · ", attrs: { "aria-hidden": "true" } }),
+            signatureCredits,
+            el("span", { text: " · ", attrs: { "aria-hidden": "true" } }),
+            el("span", { text: "v1.0" })));
+
+    const footer = el("footer", { class: "site-footer-group", attrs: { hidden: true } }, footerCard, homeSignature);
 
     const leaveDialog = createConfirmDialog({
         title: "Leave this match?",
@@ -115,6 +131,7 @@ export function mountApp({ root, controller }) {
     leave.addEventListener("click", () => controller.dispatch({ type: "NAVIGATE", to: "home" }));
     footerHistory.addEventListener("click", () => controller.dispatch({ type: "NAVIGATE", to: "history" }));
     footerCredits.addEventListener("click", () => controller.dispatch({ type: "NAVIGATE", to: "credits" }));
+    signatureCredits.addEventListener("click", () => controller.dispatch({ type: "NAVIGATE", to: "credits" }));
     skip.addEventListener("click", (event) => {
         event.preventDefault();
         slot.querySelector("main")?.focus();
@@ -152,6 +169,7 @@ export function mountApp({ root, controller }) {
         leave.hidden = !playing;
         header.dataset.playing = String(playing);
         footer.hidden = !MENU_SCREENS.has(view.screen);
+        homeSignature.hidden = view.screen !== "home";
         brand.setAttribute("aria-disabled", String(ERROR_SCREENS.has(view.screen)));
 
         if (view.pendingLeave) {

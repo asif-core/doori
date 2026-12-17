@@ -578,3 +578,36 @@ test("leaving screens leaves no timers or intervals running", async () => {
     assert.equal(t.fake.pendingTimers(), 0);
     t.app.destroy(); // if the dial interval were still alive, node --test would never exit
 });
+
+test("the home screen shows the developer signature with working links and Credits navigation", async () => {
+    const t = await boot();
+    const signature = t.$(".home-signature");
+
+    assert.equal(signature.hidden, false);
+    assert.equal(t.$(".home-signature-line").textContent, "A project by Asif");
+    assert.equal(t.$(".home-signature-meta").textContent, "GitHub · Credits · v1.0");
+
+    const links = t.$$(".home-signature a");
+
+    assert.equal(links.length, 2);
+    assert.deepEqual(links.map((a) => a.textContent), ["Asif", "GitHub"]);
+    for (const link of links) assert.equal(link.getAttribute("href"), "https://github.com/asif-core");
+
+    t.click(".home-signature-button");
+    assert.equal(t.screen(), "credits");
+    assert.equal(signature.hidden, true);
+
+    t.click(".back-link");
+    assert.equal(t.screen(), "home");
+    assert.equal(signature.hidden, false);
+
+    t.click(".footer-link:nth-child(2)");
+    assert.equal(t.screen(), "credits");
+
+    t.click(".back-link");
+    t.click("#start-match");
+    assert.equal(t.screen(), "playerSetup");
+    assert.equal(signature.hidden, true);
+
+    t.app.destroy();
+});
