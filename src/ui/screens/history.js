@@ -22,10 +22,12 @@ export function mount({ container, controller, view, announce, initial }) {
                 const result = controller.dispatch({ type: "RESET_HISTORY" });
 
                 announce(result.ok ? "History cleared." : "History could not be cleared.");
+                container.querySelector("h1")?.focus({ preventScroll: true });
             } else if (action?.kind === "one") {
                 const result = controller.dispatch({ type: "DELETE_HISTORY_RECORD", id: action.id });
 
                 announce(result.ok ? "Match deleted. Your other matches are untouched." : "That match could not be deleted.");
+                container.querySelector("h1")?.focus({ preventScroll: true });
             }
         }
     });

@@ -32,6 +32,7 @@ test("matches the audited distances stored in the dataset metadata", () => {
         const a = cities.find((city) => city.id === audited.cityAId);
         const b = cities.find((city) => city.id === audited.cityBId);
         near(haversineKm(a, b), audited.rawDistanceKm, 1e-6);
+        assert.equal(audited.canonicalDistanceKm, roundToWholeKm(audited.rawDistanceKm));
     }
 });
 

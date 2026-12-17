@@ -31,7 +31,7 @@ test("worked examples", () => {
     assert.equal(scorePlayer(889, 1, 1000).tieBreakHundredths, 1249);
 });
 
-test("the tie-break matches the Phase 2 reference case", () => {
+test("the tie-break rounds half-up to hundredths of a percent", () => {
     assert.equal(tieBreakHundredths(1012.35, 1000), 124);
 });
 

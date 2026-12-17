@@ -1194,7 +1194,6 @@ h3 {
 }
 
 .setup-feedback.is-error { color: var(--error); }
-.setup-feedback.is-success { color: var(--success); }
 
 .setup-actions {
     margin-top: 1.25rem;
@@ -1297,8 +1296,7 @@ h3 {
         width: calc(100% - 28px);
     }
 
-    .header-mode,
-    .brand-subtitle {
+    .header-mode {
         display: none;
     }
 

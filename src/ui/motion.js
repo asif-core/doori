@@ -1,8 +1,6 @@
 import { haversineKm } from "../core/distance.js";
-import { el } from "./dom.js";
+import { el, prefersReducedMotion } from "./dom.js";
 import { formatKm } from "./formatters.js";
-
-const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 // Real distances, picked deterministically so the ticker is stable between visits.
 export function buildTicker(cities, track) {
@@ -26,7 +24,7 @@ export function buildTicker(cities, track) {
 
 function countUp(node, frames) {
     const target = Number(node.dataset.count);
-    if (reduced()) return void (node.textContent = target.toLocaleString("en-IN"));
+    if (prefersReducedMotion()) return void (node.textContent = target.toLocaleString("en-IN"));
     const start = performance.now();
     const tick = now => {
         if (!node.isConnected) return;
@@ -45,7 +43,7 @@ export function initReveal(scope) {
         target.classList.add("is-in");
         target.querySelectorAll("[data-count]").forEach(node => countUp(node, frames));
     };
-    if (!("IntersectionObserver" in window) || reduced()) {
+    if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
         targets.forEach(show);
         return () => frames.forEach(cancelAnimationFrame);
     }

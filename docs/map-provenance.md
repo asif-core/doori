@@ -1,30 +1,33 @@
 # Map outline: provenance and checks
 
-## What it is
+## Source and format
 
-`src/data/indiaOutline.json` is the outline the reveal screen zooms into.
+`src/data/indiaOutline.json` provides the outline drawn on the round-reveal map:
 
-- Source: Natural Earth 1:10m country polygons, India point of view (`ne_10m_admin_0_countries_ind`). Natural Earth data is in the public domain.
-- Simplified to 0.01 degrees. 35 rings (the mainland and islands), 2,752 points, 37 KB.
-- Shape: `{ source, simplifiedToDegrees, rings }`, each ring a flat `[lon, lat, lon, lat, ...]` array that starts and ends on the same point.
-- Extent: longitude 68.143 to 97.362, latitude 6.746 to 37.054.
+- **Source**: Natural Earth 1:10m country polygons, India point of view (`ne_10m_admin_0_countries_ind`), public domain ([Natural Earth terms](https://www.naturalearthdata.com/about/)).
+- **Geometry**: Simplified to `0.01°`; 35 closed rings (mainland, coastal islands, Lakshadweep, and Andaman & Nicobar), 2,752 points (~37 KB).
+- **Schema**: `{ source, simplifiedToDegrees, rings }`, where each ring is a flat `[lon, lat, lon, lat, ...]` array starting and ending on the same coordinate pair.
+- **Extent**: Longitude `68.143°E` to `97.362°E`, latitude `6.746°N` to `37.054°N`.
 
-The Credits screen names Natural Earth and says the outline was simplified.
+The in-app Credits screen attributes Natural Earth and notes that the outline was simplified.
 
-## What is checked automatically
+## Automated structural checks
 
-`tests/mapRepository.test.js` and `tests/startup.test.js`: 35 rings, every ring closed, an even number of numbers, every point inside longitude 60 to 100 and latitude 0 to 40, every city inside the outline's extent, and a broken outline never stops the game (the reveal falls back to text).
+`tests/mapRepository.test.js` and `tests/startup.test.js` verify on every test run:
 
-## Reference comparison pending
+- 35 rings, each closed and containing an even number of finite numeric coordinates.
+- Every coordinate falls within India's surrounding bounds (`60°E–100°E`, `0°N–40°N`).
+- Every city in `src/data/cities.json` lies within the outline's bounding extent.
+- An invalid or missing outline never crashes startup; the reveal screen falls back to displaying the distance as text.
 
-The bundled metadata identifies the [Natural Earth country layer](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/). Its [public-domain terms](https://www.naturalearthdata.com/about/) allow reuse. The original archive, exact upstream version and simplification script were not supplied. The geometry has not been independently reproduced. Structural checks cannot establish official boundary accuracy.
+## Reference comparison (pending)
 
-Before release the owner should:
+Structural tests confirm internal geometry validity, not official boundary compliance. Because the original Natural Earth archive version and simplification script are not stored in this repository, a manual visual comparison against an official reference map remains pending:
 
-1. Compare the outline with the current [Survey of India political map](https://surveyofindia.gov.in/pages/political-map-of-india), region by region: Jammu and Kashmir, Ladakh, Arunachal Pradesh, the coast, and the island groups.
-2. Record the date, the reference used, who checked, and the result below.
-3. If something differs, document the discrepancy and verify the replacement source and its permissions before changing any rings (keep the same JSON shape) and re-run `npm test`, which re-checks the structure.
+1. Compare the rendered outline against the current [Survey of India political map](https://surveyofindia.gov.in/pages/political-map-of-india) across Jammu and Kashmir, Ladakh, Arunachal Pradesh, the coastline, and the island groups.
+2. Record the check date, reference used, reviewer, and result in the table below.
+3. If any discrepancy is found, update the ring coordinates (preserving the JSON schema), document the verified source, and re-run `npm test`.
 
 | Date | Reference map | Checked by | Result |
 | --- | --- | --- | --- |
-| | | | not done |
+| — | — | — | Pending |

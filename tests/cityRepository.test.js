@@ -58,7 +58,7 @@ test("non-objects are rejected without throwing", () => {
     }
 });
 
-test("the source reference is required (FR-03)", () => {
+test("the source reference is required", () => {
     const result = loadCities({ cities: [makeCity(1, { source: undefined })] });
 
     assert.equal(result.ok, false);

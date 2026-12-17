@@ -12,7 +12,7 @@ const SAVE_MESSAGES = {
     HISTORY_UNSUPPORTED_VERSION: "This match wasn’t saved because the saved history was written by another version of the game. Your results are still shown."
 };
 
-const POD_HEIGHT = { 1: 13, 2: 11.2, 3: 9.6, 4: 8.4 };
+const POD_HEIGHT = { 1: 14.6, 2: 13, 3: 11.6, 4: 10.4 };
 
 export function saveMessage(view) {
     if (view.saveStatus === "saved") return { text: "Saved to match history.", problem: false };
@@ -50,7 +50,7 @@ export function mount({ container, controller, view }) {
         el("p", { class: "final-sub", text: `${formatNumber(winnerPoints)} points${winners.length > 1 ? " each" : ""} after five rounds` }),
         podium);
 
-    // ---- statistics (final-screen set agreed in Phase 4; ties are all shown)
+    // ---- statistics (ties are all shown)
     const stats = [];
 
     if (finalStats) {

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 
-// AC-31 / NFR-07: the game rules must not depend on the browser, storage, the clock or randomness.
+// The game rules must not depend on the browser, storage, the clock or randomness.
 const FORBIDDEN = [
     /\bdocument\b/, /\bwindow\b/, /\blocalStorage\b/, /\bsessionStorage\b/, /\bnavigator\b/, /\bfetch\s*\(/,
     /Math\.random/, /Date\.now/, /new Date\b/, /performance\.now/, /\bsetTimeout\b/, /\bsetInterval\b/,

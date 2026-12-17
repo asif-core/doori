@@ -5,7 +5,8 @@
 //
 // The two pure functions at the top hold all the arithmetic and are unit-tested.
 
-const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+import { prefersReducedMotion } from "./dom.js";
+
 const finePointer = () => window.matchMedia?.("(hover: hover) and (pointer: fine)").matches ?? false;
 
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -27,7 +28,7 @@ const SLAB_REST = { rx: 7, ry: -11 };
 
 /** Rotates `slab` with the pointer over `stage`; sways slowly when the pointer is away. */
 export function mountSlab(stage, slab) {
-    const motionOff = reduced();
+    const motionOff = prefersReducedMotion();
     const pose = { ...SLAB_REST };
     let target = { ...SLAB_REST };
     let pointerInside = false;
@@ -58,8 +59,11 @@ export function mountSlab(stage, slab) {
     }
 
     function onMove(event) {
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
         pointerInside = true;
-        target = tiltAngles(normalizePointer(event.clientX, event.clientY, stage.getBoundingClientRect()), {
+        target = tiltAngles(normalizePointer(event.clientX, event.clientY, rect), {
             max: 13,
             baseX: SLAB_REST.rx,
             baseY: SLAB_REST.ry
@@ -88,13 +92,14 @@ export function mountSlab(stage, slab) {
 
 /** Cards with data-tilt lean toward the pointer. Only on devices that really hover. */
 export function mountCardTilt(scope) {
-    if (reduced() || !finePointer()) return () => {};
+    if (prefersReducedMotion() || !finePointer()) return () => {};
 
     function onMove(event) {
         const card = event.target.closest?.("[data-tilt]");
         if (!card || !scope.contains(card)) return;
 
         const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
         const { x, y } = normalizePointer(event.clientX, event.clientY, rect);
         const { rx, ry } = tiltAngles({ x, y }, { max: 7 });
 
@@ -123,7 +128,7 @@ export function mountCardTilt(scope) {
 
 /** Sets --px and --py (-1..1) on the page so the background artwork can drift. Call once. */
 export function mountBackdropParallax() {
-    if (reduced() || !finePointer()) return;
+    if (prefersReducedMotion() || !finePointer()) return;
 
     const root = document.documentElement;
     let frame = 0;

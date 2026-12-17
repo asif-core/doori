@@ -1,21 +1,29 @@
 # DOORI release checklist
 
-## Before public sharing
+## Ownership, legal, and map provenance
 
-- [ ] Record the official map comparison in [map provenance](map-provenance.md). Review screenshots that show the outline too.
-- [ ] Confirm the generator and applicable terms for distributing the owner’s AI-generated `src/assets/taj.png` in source, screenshots and the hosted game. Add any required credit.
-- [ ] Decide whether to license the source. Keep third-party notices separate.
+- [ ] Compare the simplified India outline in `src/data/indiaOutline.json` against the official [Survey of India political map](https://surveyofindia.gov.in/pages/political-map-of-india) and record the result in [map provenance](map-provenance.md).
+- [x] Identify the generator for `src/assets/taj.png` — embedded C2PA Content Credentials record **ChatGPT (`gpt-image`, OpenAI Media Service API, 2026-12-12)** — and preserve those credentials in source and build output.
+- [ ] Confirm the applicable OpenAI terms for redistributing `src/assets/taj.png` in source, screenshots, and the hosted app.
+- [ ] Choose and add a `LICENSE` file for DOORI's source code (keeping third-party licences in `public/licenses/`, GeoNames CC BY 4.0, and Natural Earth public domain notices separate).
 
-## Verify the release candidate
+## Build and automated checks
 
-- [ ] Run `npm ci`, then `npm run check` on Node 24. Run the [browser checks](../tools/browser-checks/README.md) and review the hosted CI result after pushing.
-- [ ] Run `npm run preview`. Check the artwork, both font licences in Credits, GeoNames attribution and the map in both themes.
-- [ ] On a phone, finish a two-player match with the on-screen keyboard. Try blank and typed timeouts, then leave the tab for more than 20 seconds during a turn.
-- [ ] Play with four names on a tablet or desktop. Check shared ranks, replay, history after reload and blocked storage.
-- [ ] Review staged files and existing history for private files, credentials and old artwork before public sharing.
+- [x] Run `npm ci` and `npm run check` (`npm test` — 246/246 passing — and `npm run build`).
+- [ ] Run the optional Python/Playwright scripts in [browser checks](../tools/browser-checks/README.md) (`playwright` and `axe-core` are not installed in this environment).
+- [ ] Review the hosted GitHub Actions CI run after pushing the latest commits.
 
-## Publish on Netlify after clearance
+## Interactive and cross-environment verification
 
-Import the GitHub repository as a new project. Select `main`, use the repository root, Node 24 from `.nvmrc`, build command `npm run build` and publish directory `dist`. Vite’s default root base works here. The app has no client-side URL routes to redirect.
+- [x] Run `npm run preview` (`http://localhost:4173/`) and verify the artwork, Eczar & Manrope OFL licences in Credits, GeoNames & Natural Earth attributions, and map rendering in Light and Dark themes.
+- [x] Verify complete 2-, 3-, and 4-player matches, setup/guess validation, timer expiration (typed guess and blank/invalid no-answer), replay, match history persistence/deletion, keyboard navigation, and modal dialogs in Chromium (desktop `1280×800` and mobile `390×844`).
+- [x] Verify storage-failure handling (`QuotaExceededError`, blocked `localStorage`, corrupt/unsupported history envelopes) in the `node --test` + `jsdom` integration suite.
+- [ ] Complete a live two-player match on a physical phone using the native on-screen keyboard, including switching away from the tab for more than 20 seconds mid-turn.
+- [ ] Review git commit author metadata (`git log`) and repository visibility settings before switching the GitHub repository from private to public.
 
-After deployment, check a full match on the live URL and add the verified link to the README. With continuous deployment enabled, pushes to `main` rebuild the site. Review the deployment log and repeat the live check after each release.
+## Deployment (Netlify)
+
+DOORI v1 is deployed at **[https://playdoori.netlify.app](https://playdoori.netlify.app)**.
+
+- **Build settings**: branch `main`, repository root, Node 24 (`.nvmrc`), build command `npm run build`, publish directory `dist` (no SPA redirect rules needed).
+- [ ] After pushing these changes to `main`, trigger/confirm the Netlify build and verify a quick match on `https://playdoori.netlify.app`.

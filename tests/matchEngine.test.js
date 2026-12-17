@@ -84,9 +84,9 @@ test("createMatch rejects a missing random function, a bad random and a tiny poo
     assert.equal(createMatch({ playerNames: ["A", "B"], cities: [], pairPool }, { random: seeded(1) }).error.code, "UNKNOWN_CITY");
 });
 
-// ---------- T1: the full phase x action matrix ----------
+// ---------- phase x action transition matrix ----------
 
-test("T1: all 20 phase and action combinations behave as specified", () => {
+test("all 20 phase and action combinations behave as specified", () => {
     const allowed = new Set(Object.entries(ACTION_PHASE).map(([type, phase]) => `${phase}:${type}`));
     let accepted = 0;
 
@@ -117,7 +117,7 @@ test("T1: all 20 phase and action combinations behave as specified", () => {
     assert.equal(accepted, 4);
 });
 
-test("T9/T12: unknown or malformed actions are UNKNOWN_ACTION in every phase, even after completion", () => {
+test("unknown or malformed actions are UNKNOWN_ACTION in every phase, even after completion", () => {
     const bad = [null, undefined, 42, "SUBMIT_GUESS", {}, { type: 5 }, { type: "NOPE" }, { type: "constructor" }, { type: "toString" }];
     for (const state of [stateIn("handover"), stateIn("reveal"), completeState()]) {
         for (const action of bad) {
@@ -130,14 +130,14 @@ test("T9/T12: unknown or malformed actions are UNKNOWN_ACTION in every phase, ev
 
 // ---------- turns, rounds, scoring once ----------
 
-test("T11: CONFIRM_HANDOVER changes only the phase", () => {
+test("CONFIRM_HANDOVER changes only the phase", () => {
     const before = newMatch(3, 4);
     const after = step(before, { type: "CONFIRM_HANDOVER" });
     assert.equal(after.phase, "guessing");
     assert.deepEqual({ ...after, phase: "handover" }, before);
 });
 
-test("player 1 starts every round and turnIndex resets after each advance (T8)", () => {
+test("player 1 starts every round and turnIndex resets after each advance", () => {
     let s = newMatch(4, 8);
     for (let r = 0; r < 5; r++) {
         assert.equal(s.turnIndex, 0);
@@ -169,7 +169,7 @@ test("guesses are recorded in seat order and the phase moves handover -> guessin
     assert.equal(s.standings.every((x) => x.totalPoints === 0), true);
 });
 
-test("T3: every kind of invalid guess is rejected and the same player stays on turn", () => {
+test("every kind of invalid guess is rejected and the same player stays on turn", () => {
     const s = step(newMatch(3, 6), { type: "CONFIRM_HANDOVER" });
     const frozenCopy = JSON.stringify(s);
 
@@ -185,13 +185,13 @@ test("T3: every kind of invalid guess is rejected and the same player stays on t
     assert.equal(s.turnIndex, 0);
 });
 
-test("T17: timedOut with valid text records the value and scores it normally", () => {
+test("timedOut with valid text records the value and scores it normally", () => {
     let s = step(newMatch(2, 3), { type: "CONFIRM_HANDOVER" });
     s = step(s, { type: "SUBMIT_GUESS", rawInput: "700", timedOut: true });
     assert.deepEqual(s.rounds[0].guesses, [{ playerId: 1, valueKm: 700 }]);
 });
 
-test("T18: timedOut with empty, invalid or non-string text records no answer", () => {
+test("timedOut with empty, invalid or non-string text records no answer", () => {
     for (const raw of ["", "   ", "12.5", "junk", undefined, null, 99]) {
         let s = step(newMatch(2, 3), { type: "CONFIRM_HANDOVER" });
         s = step(s, { type: "SUBMIT_GUESS", rawInput: raw, timedOut: true });
@@ -208,12 +208,12 @@ test("T18: timedOut with empty, invalid or non-string text records no answer", (
     assert.equal(s.standings[0].cumulativeErrorHundredths, 1000000);
 });
 
-test("T19: without timedOut an invalid guess is still rejected", () => {
+test("without timedOut an invalid guess is still rejected", () => {
     const s = step(newMatch(2, 3), { type: "CONFIRM_HANDOVER" });
     assert.equal(matchEngine(s, { type: "SUBMIT_GUESS", rawInput: "x", timedOut: false }).error.code, "INVALID_GUESS");
 });
 
-test("T16: reveal carries no scores; SHOW_ROUND_RESULT scores every player", () => {
+test("reveal carries no scores; SHOW_ROUND_RESULT scores every player", () => {
     const q = (s) => s.rounds[0].question.canonicalKm;
     let s = newMatch(3, 12);
     const D = q(s);
@@ -235,7 +235,7 @@ test("T16: reveal carries no scores; SHOW_ROUND_RESULT scores every player", () 
     assert.deepEqual(s.standings.map((x) => x.totalPoints), [100, 0, 0]);
 });
 
-test("T6: scoring happens once; replaying SHOW_ROUND_RESULT is rejected and changes nothing", () => {
+test("scoring happens once; replaying SHOW_ROUND_RESULT is rejected and changes nothing", () => {
     const s = playRound(newMatch(2, 13), ["100", "200"]);
     const again = matchEngine(s, { type: "SHOW_ROUND_RESULT" });
     assert.equal(again.ok, false);
@@ -244,7 +244,7 @@ test("T6: scoring happens once; replaying SHOW_ROUND_RESULT is rejected and chan
     assert.deepEqual(checkInvariants(s), []);
 });
 
-test("T15: ranking is null before round 1 is scored, updates each round, and equals result.ranking at the end", () => {
+test("ranking is null before round 1 is scored, updates each round, and equals result.ranking at the end", () => {
     let s = newMatch(3, 14);
     assert.equal(s.ranking, null);
     for (let r = 0; r < 5; r++) {
@@ -256,7 +256,7 @@ test("T15: ranking is null before round 1 is scored, updates each round, and equ
     assert.deepEqual(s.result.ranking, s.ranking);
 });
 
-test("T7: equal points and equal tie-break share first place", () => {
+test("equal points and equal tie-break share first place", () => {
     // Two players guess equally far from the canonical distance on every round, on opposite sides.
     const done = playMatch(newMatch(3, 31), (r, seat, q) => {
         const off = Math.round(q.canonicalKm * 0.1);
@@ -269,7 +269,7 @@ test("T7: equal points and equal tie-break share first place", () => {
     assert.deepEqual(done.result.winnerIds, [1, 2]);
 });
 
-test("T9: ADVANCE_ROUND after round 5 completes the match, and the result names the winners", () => {
+test("ADVANCE_ROUND after round 5 completes the match, and the result names the winners", () => {
     const done = completeState();
     assert.equal(done.phase, "complete");
     assert.equal(done.roundIndex, 4);
@@ -278,10 +278,10 @@ test("T9: ADVANCE_ROUND after round 5 completes the match, and the result names 
     assert.deepEqual(checkInvariants(done), []);
 });
 
-// ---------- T2: scripted matches checked against independent arithmetic ----------
+// ---------- scripted matches checked against independent arithmetic ----------
 
 for (const players of [2, 3, 4]) {
-    test(`T2: a scripted ${players}-player match gives the totals worked out independently`, () => {
+    test(`a scripted ${players}-player match gives the totals worked out independently`, () => {
         const offsets = [0, 0.1, -0.25, 1.0]; // exact, 10% over, 25% under, 100% over
         const guess = (q, seat) => Math.max(0, Math.round(q.canonicalKm * (1 + offsets[seat])));
         let s = newMatch(players, 40 + players);
@@ -302,9 +302,9 @@ for (const players of [2, 3, 4]) {
     });
 }
 
-// ---------- T4, T10, T13-style immutability ----------
+// ---------- immutability and serialization ----------
 
-test("T4: input states are never mutated and every returned state is deep-frozen", () => {
+test("input states are never mutated and every returned state is deep-frozen", () => {
     let s = newMatch(3, 15);
     assert.equal(isDeepFrozen(s), true);
 
@@ -326,7 +326,7 @@ test("T4: input states are never mutated and every returned state is deep-frozen
     assert.throws(() => { s.rounds[0].guesses.push({}); }, TypeError);
 });
 
-test("T10: states from every phase survive a JSON round trip and still work as input", () => {
+test("states from every phase survive a JSON round trip and still work as input", () => {
     for (const phase of ["handover", "guessing", "reveal", "roundResult"]) {
         const original = stateIn(phase);
         const copy = JSON.parse(JSON.stringify(original));
@@ -339,10 +339,10 @@ test("T10: states from every phase survive a JSON round trip and still work as i
     assert.deepEqual(JSON.parse(JSON.stringify(done)), done);
 });
 
-// ---------- T5: a seeded random walk ----------
+// ---------- seeded random walk ----------
 
 for (const players of [2, 3, 4]) {
-    test(`T5: a seeded random walk for ${players} players holds the invariants and completes matches`, () => {
+    test(`a seeded random walk for ${players} players holds the invariants and completes matches`, () => {
         const random = seeded(1000 + players);
         const junk = [null, { type: "NOPE" }, { type: "SUBMIT_GUESS", rawInput: "x" }, { type: "SUBMIT_GUESS", rawInput: "1.5" },
             { type: "ADVANCE_ROUND" }, { type: "SHOW_ROUND_RESULT" }, { type: "CONFIRM_HANDOVER" }];

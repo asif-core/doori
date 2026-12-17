@@ -56,10 +56,12 @@ export function mountApp({ root, controller }) {
     let firstRender = true;
 
     // ---- the shell
+    let announceTimer = 0;
     const announcer = el("p", { class: "visually-hidden", attrs: { role: "status", "aria-live": "polite" } });
     const announce = (text) => {
+        clearTimeout(announceTimer);
         announcer.textContent = "";
-        setTimeout(() => { announcer.textContent = text; }, 30);
+        announceTimer = setTimeout(() => { announcer.textContent = text; }, 30);
     };
 
     const skip = el("a", { class: "skip-link", text: "Skip to main content", attrs: { href: "#main-content" } });
@@ -96,7 +98,7 @@ export function mountApp({ root, controller }) {
             el("a", { text: "GeoNames", attrs: { href: "https://www.geonames.org/", target: "_blank", rel: "noopener noreferrer" } }),
             ", licensed under ",
             el("a", { text: "CC BY 4.0", attrs: { href: "https://creativecommons.org/licenses/by/4.0/", target: "_blank", rel: "noopener noreferrer" } }),
-            ". Selected records, display names and structure were curated for India Distance Game. GeoNames does not endorse this game."));
+            ". Selected records, display names and structure were curated for DOORI. GeoNames does not endorse this game."));
 
     const signatureLink = (text) => el("a", {
         text,
@@ -219,6 +221,7 @@ export function mountApp({ root, controller }) {
 
     return {
         destroy() {
+            clearTimeout(announceTimer);
             unsubscribe();
             current?.instance.destroy();
             current = null;

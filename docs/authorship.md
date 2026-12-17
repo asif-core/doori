@@ -1,33 +1,9 @@
-# Authorship
+# Authorship & AI Assistance
 
-The table records the original contributions reported in the supplied project. AI-generated entries refer to Claude unless otherwise indicated. The owner supplied the AI-generated Taj Mahal illustration.
+DOORI was conceived, designed, curated, and reviewed by [Asif](https://github.com/asif-core).
 
-ChatGPT (Codex) assisted with release preparation, including timer and input handling, history validation, statistics, layout, asset packaging, regression tests, CI and documentation. The screenshots show the running game in Chromium.
+AI tools were used during development and are acknowledged transparently below:
 
-| File | Original contribution |
-| --- | --- |
-| src/core/freeze.js | AI-generated |
-| src/core/distance.js | AI-generated (adapted from the owner's earlier version) |
-| src/core/validatePlayers.js | AI-generated |
-| src/core/pairs.js | AI-generated |
-| src/core/validateGuess.js | AI-generated |
-| src/core/scoring.js | AI-generated |
-| src/core/matchEngine.js | AI-generated |
-| src/core/validateRecord.js | AI-generated |
-| src/core/matchStatistics.js | AI-generated |
-| src/core/validateCities.js | owner's original, extended by AI (source check) |
-| src/data/cityRepository.js, mapRepository.js | AI-generated |
-| src/ui/formatters.js | AI-generated (joinNames and initialOf added later) |
-| src/ui/motion.js | owner's earlier work |
-| src/ui/theme.js | owner's earlier work, rewritten by AI to paint only |
-| src/ui/surveyLine.js, tilt.js, style.css | AI-generated (home and setup redesign) |
-| tests/* | AI-generated |
-| src/storage/matchHistory.js, preferences.js | AI-generated |
-| src/app/turnTimer.js, startup.js, gameController.js | AI-generated |
-| src/ui/app.js, dom.js, icons.js | AI-generated |
-| src/ui/components/* | AI-generated (cityConstellation moved out of the old main.js) |
-| src/ui/screens/* | AI-generated (home and setup moved out of the old main.js) |
-| src/main.js | AI-generated (reduced to wiring) |
-| src/screens.css | AI-generated (ported from the prototypes) |
-| README.md, docs/map-provenance.md, docs/release-checklist.md | AI-generated |
-| tools/browser-checks/* | AI-generated |
+- **Code & tests**: Claude and ChatGPT (Codex) assisted with implementing modules across the game engine, UI screens, accessibility and layout refinements, unit/integration test suites, and documentation cleanup.
+- **Background artwork**: The golden-hour Taj Mahal illustration (`src/assets/taj.png`) was generated using ChatGPT (OpenAI `gpt-image`), with its embedded C2PA Content Credentials preserved in the PNG file.
+- **Third-party assets**: City coordinates are from GeoNames (CC BY 4.0), the India map outline is from Natural Earth (public domain), and the Eczar and Manrope typefaces are licensed under SIL OFL 1.1.

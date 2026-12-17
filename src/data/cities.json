@@ -7,12 +7,12 @@
     "sourceWebsite": "https://www.geonames.org/",
     "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "attribution": "Geographical data from GeoNames (https://www.geonames.org), licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Selected records, display names and structure were curated for India Distance Game. GeoNames does not endorse this game.",
+    "attribution": "Geographical data from GeoNames (https://www.geonames.org), licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Selected records, display names and structure were curated for DOORI. GeoNames does not endorse this game.",
     "coordinateReferenceSystem": "WGS84",
     "coordinateConvention": "Use the coordinates attached to the selected GeoNames populated-place feature as the single canonical reference point for that named target. Allowed feature codes are PPL, PPLA and PPLA2 (all feature class P). This is a consistent source-feature point, not a legal municipal-boundary centroid or a survey-grade measurement of a city's geometric centre.",
-    "verificationScope": "Every selected CSV record was matched by GeoNames ID against the supplied GeoNames India extract; names, feature class/code, country, administrative codes, source mapping and numeric coordinate ranges were checked. The 100-city JSON was schema-checked and all unordered city pairs were audited. This verifies provenance and internal consistency, not independent ground-survey accuracy.",
+    "verificationScope": "During upstream preparation, 112 candidate rows in chosen_cities_confirmed.csv were matched by GeoNames ID against IN.txt, from which 100 cities were selected for this bundled dataset. Those upstream source files are external and not bundled in this repository. The 100-city JSON is schema-checked at startup and all 4,950 unordered city pairs are verified.",
     "sourceAccuracyNotice": "GeoNames states that its data are provided as-is without warranty or representation of accuracy, timeliness or completeness. Coordinates are treated as the game's canonical gazetteer reference points, not as guaranteed survey-grade positions.",
-    "pairEligibilityPolicy": "Generate unordered pairs of distinct main cities. Exclude a pair only when its raw, unrounded Haversine distance is below 10 km. The current V1.0 design has no Easy/Medium/Hard/Expert quotas; five distinct eligible pairs are sampled from the full eligible pool.",
+    "pairEligibilityPolicy": "Generate unordered pairs of distinct cities from the 100-city dataset, excluding pairs with raw unrounded Haversine distance below 10 km. Five distinct eligible pairs are sampled uniformly per match.",
     "verificationDate": "2026-11-12",
     "sourceSnapshot": {
       "csvFile": "chosen_cities_confirmed.csv",
@@ -24,6 +24,7 @@
       "geonamesLineCount": 660064
     },
     "sourceRecordChecks": {
+      "note": "Upstream 112-row curation CSV check prior to selecting the 100 cities shipped in this file.",
       "selectedRows": 112,
       "matchedExactlyOnce": 112,
       "missingIds": 0,
@@ -48,7 +49,7 @@
         "cityB": "Margao",
         "cityBStateOrUT": "Goa",
         "rawDistanceKm": 28.311350236470044,
-        "canonicalDistanceKm": 28.3
+        "canonicalDistanceKm": 28
       },
       "maximumEligiblePair": {
         "pairKey": "1255634-1259385",
@@ -59,7 +60,7 @@
         "cityB": "Sri Vijaya Puram",
         "cityBStateOrUT": "Andaman & Nicobar Islands",
         "rawDistanceKm": 3085.8085283560163,
-        "canonicalDistanceKm": 3085.8
+        "canonicalDistanceKm": 3086
       },
       "fiveUniquePairsAvailable": true,
       "difficultyTierQuotasApplied": false

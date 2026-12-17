@@ -72,7 +72,7 @@ export function mount({ container, controller, view }) {
     // A delayed timer callback must not pick up edits made after the deadline.
     let lastOnTimeInput = "";
     function syncFromText() {
-        if (controller.now() >= view.turnTimer.deadlineAt) {
+        if (view.turnTimer && controller.now() >= view.turnTimer.deadlineAt) {
             controller.onVisible();
             return;
         }
@@ -134,7 +134,7 @@ export function mount({ container, controller, view }) {
 
         const result = controller.dispatch({ type: "MATCH_ACTION", action: { type: "SUBMIT_GUESS", rawInput: input.value } });
 
-        if (!result.ok && result.error) {
+        if (input.isConnected && !result.ok && result.error) {
             hint.textContent = result.error.message;
             hint.className = "hint is-error";
             input.setAttribute("aria-invalid", "true");

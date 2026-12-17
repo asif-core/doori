@@ -4,7 +4,7 @@
 // The outline arrives as flat [lon, lat, lon, lat, ...] rings. Every frame redraws the land path
 // from the current camera, so the zoom is a real zoom of the data, not a scaled picture.
 
-import { el, svgEl } from "../dom.js";
+import { createCleanups, el, svgEl } from "../dom.js";
 import { formatDistance } from "../formatters.js";
 
 const SIZE = 480;
@@ -37,8 +37,6 @@ const project = (camera, lat, lon) => ({
     y: SIZE / 2 - (lat - camera.lat) * camera.s
 });
 
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
 /**
  * @param {HTMLElement} box the square map box (aria-hidden; the screen describes the pair in text)
  * @param {{rings: number[][], a: object, b: object, km: number, reducedMotion: boolean,
@@ -56,6 +54,13 @@ export function mountRevealMap(box, { rings, a, b, km, reducedMotion, onCount })
     box.replaceChildren(landSvg, pinsSvg, labelA, labelB, chip);
 
     let alive = true;
+    const cleanups = createCleanups();
+    cleanups.add(() => { alive = false; });
+
+    const waitMs = (ms) => new Promise((resolve) => {
+        const id = setTimeout(resolve, ms);
+        cleanups.add(() => { clearTimeout(id); resolve(); });
+    });
 
     // The chip on the route mirrors the counter in the card.
     const emit = (value) => {
@@ -80,6 +85,8 @@ export function mountRevealMap(box, { rings, a, b, km, reducedMotion, onCount })
     function zoom(from, to, ms) {
         return new Promise((resolve) => {
             const t0 = performance.now();
+            let frameId = 0;
+            cleanups.add(() => { cancelAnimationFrame(frameId); resolve(); });
 
             (function frame(now) {
                 if (!alive) return resolve();
@@ -93,7 +100,7 @@ export function mountRevealMap(box, { rings, a, b, km, reducedMotion, onCount })
                     s: from.s * Math.pow(to.s / from.s, e)
                 });
 
-                if (t < 1) requestAnimationFrame(frame);
+                if (t < 1) frameId = requestAnimationFrame(frame);
                 else resolve();
             })(t0);
         });
@@ -102,6 +109,8 @@ export function mountRevealMap(box, { rings, a, b, km, reducedMotion, onCount })
     function count(ms) {
         return new Promise((resolve) => {
             const t0 = performance.now();
+            let frameId = 0;
+            cleanups.add(() => { cancelAnimationFrame(frameId); resolve(); });
 
             (function frame(now) {
                 if (!alive) return resolve();
@@ -111,7 +120,7 @@ export function mountRevealMap(box, { rings, a, b, km, reducedMotion, onCount })
                 // The last frame is exactly the canonical distance.
                 emit(t >= 1 ? km : Math.round(km * (1 - Math.pow(1 - t, 3))));
 
-                if (t < 1) requestAnimationFrame(frame);
+                if (t < 1) frameId = requestAnimationFrame(frame);
                 else resolve();
             })(t0);
         });
@@ -167,7 +176,7 @@ export function mountRevealMap(box, { rings, a, b, km, reducedMotion, onCount })
             setCamera(target);
         } else {
             setCamera(INDIA);
-            await wait(350);
+            await waitMs(350);
             if (!alive) return;
             await zoom(INDIA, target, 1300);
         }
@@ -176,12 +185,12 @@ export function mountRevealMap(box, { rings, a, b, km, reducedMotion, onCount })
 
         showPins(target);
 
-        if (!reducedMotion) await wait(1000);
+        if (!reducedMotion) await waitMs(1000);
         if (!alive) return;
 
         chip.classList.add("is-on");
         await count(reducedMotion ? 0 : 1100);
     })();
 
-    return { destroy() { alive = false; } };
+    return { destroy() { cleanups.run(); } };
 }

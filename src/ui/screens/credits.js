@@ -1,4 +1,4 @@
-// Credits: where the data, the map and the typefaces come from (FR-19, AC-34).
+// Credits: where the data, the map, the typefaces and the background artwork come from.
 
 import { backLink } from "../components/backLink.js";
 import { el, fill } from "../dom.js";
@@ -21,7 +21,7 @@ const SECTIONS = [
     },
     {
         heading: "Background artwork",
-        text: "AI-generated golden-hour Taj Mahal illustration supplied by the project owner for DOORI.",
+        text: "Golden-hour Taj Mahal illustration generated with ChatGPT (OpenAI gpt-image) for DOORI.",
         links: []
     }
 ];

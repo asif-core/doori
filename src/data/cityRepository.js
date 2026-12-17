@@ -1,5 +1,5 @@
 // Turns the bundled city dataset into clean City objects, or says exactly what is wrong.
-// Research and provenance fields are validated here (FR-03) and then left behind,
+// Research and provenance fields are validated here and then left behind,
 // so the game engine only ever sees the six fields it needs.
 
 import { deepFreeze } from "../core/freeze.js";
